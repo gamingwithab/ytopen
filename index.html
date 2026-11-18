@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c11">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Open YouTube videos and livestreams in the YouTube app, without ads or tracking.">
+<title>Open YouTube • GTAWITHAB</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}
+body{min-height:100svh;margin:0;padding:24px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#31121c 0%,#12131a 48%,#08090e 100%);color:#f6f6fa}
+main{width:min(100%,460px)}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:25px;font-size:17px;letter-spacing:.1em;font-weight:850}
+.logo{width:45px;height:33px;border-radius:11px;background:#f42645;display:grid;place-items:center;box-shadow:0 8px 24px #f4264533}
+.play{display:inline-block;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid white;transform:translateX(2px)}
+.panel{padding:32px 24px;border:1px solid #34343e;background:#15161e;border-radius:22px;box-shadow:0 22px 70px #0007;text-align:center}
+.eyebrow{color:#ff7282;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+h1{font-size:clamp(29px,7vw,40px);letter-spacing:-.04em;line-height:1.15;margin:0 0 14px}
+.desc{font-size:14px;color:#adb0bc;line-height:1.55;margin:0 0 25px}
+.button{width:100%;border:0;border-radius:12px;background:#ff2947;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:54px;padding:14px 18px;cursor:pointer}
+.button:hover{background:#eb1235}
+.button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ff91a1;outline-offset:3px}
+.fallback{color:#bdc0cb;display:inline-block;margin-top:19px;font-size:13px;text-underline-offset:4px}
+.status{color:#c9cad3;font-size:13px;margin:0 0 17px}
+.small{font-size:12px;color:#8c8e9a;text-align:center;line-height:1.6;margin:18px 0 0}
+.hidden{display:none}
+form{text-align:left;display:grid;gap:13px}
+label{font-size:13px;color:#bec0ca;font-weight:650}
+input{width:100%;padding:14px;background:#0a0b11;color:#fff;border:1px solid #3d3f49;border-radius:11px;font-size:13px}
+.result{margin-top:22px;padding:15px;background:#0b0c12;border:1px solid #34343f;border-radius:12px;overflow-wrap:anywhere}
+.result a{color:#ffa5b1;font-size:12px}
+.result button{margin-top:13px;min-height:43px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span class="logo"><span class="play"></span></span>GTAWITHAB</div>
+<section class="panel hidden" id="opener">
+<p class="eyebrow">You're one tap away</p>
+<h1>Watch on YouTube</h1>
+<p class="desc">Trying to open this video in the YouTube app.</p>
+<p class="status" id="status" role="status">Launching YouTube…</p>
+<button id="open" type="button" class="button">▶ Open in YouTube App</button>
+<a id="fallback" class="fallback" rel="noopener noreferrer">Continue in browser instead</a>
+</section>
+<section class="panel hidden" id="generator">
+<p class="eyebrow">Creator link generator</p>
+<h1>YouTube App Opener</h1>
+<p class="desc">Paste a video, Shorts or livestream URL to generate a shareable Instagram link.</p>
+<form id="form">
+<label for="url">YouTube video link</label>
+<input id="url" type="url" required placeholder="https://youtube.com/live/...">
+<button class="button" type="submit">Generate app opener</button>
+</form>
+<div id="result" class="result hidden"><a id="generated"></a><button id="copy" class="button" type="button">Copy link</button></div>
+<p id="error" class="small" role="status"></p>
+</section>
+<p class="small">No third-party redirects · No tracking · No ads</p>
+</main>
+<script>
+(() => {
+"use strict";
+const qs = new URLSearchParams(location.search);
+const valid = id => /^[A-Za-z0-9_-]{11}$/.test(id || "");
+function parseId(str) {
+  try {
+    const url = new URL(str.trim());
+    const host = url.hostname.toLowerCase();
+    const parts = url.pathname.split("/").filter(Boolean);
+    let id = null;
+    if (host === "youtu.be" || host === "www.youtu.be") id = parts[0];
+    else if (["youtube.com","www.youtube.com","m.youtube.com"].includes(host)) {
+      if (parts[0] === "watch") id = url.searchParams.get("v");
+      else if (["live","shorts","embed","v"].includes(parts[0])) id = parts[1];
+    }
+    return valid(id) ? id : null;
+  } catch { return null; }
+}
+const id = qs.get("v");
+if (valid(id)) {
+  document.getElementById("opener").classList.remove("hidden");
+  const web = "https://www.youtube.com/watch?v=" + id;
+  const ios = "youtube://www.youtube.com/watch?v=" + id;
+  const android = "intent://www.youtube.com/watch?v=" + id + "#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isAndroid = /Android/i.test(ua);
+  document.getElementById("fallback").href = web;
+  const launch = () => { location.href = isIOS ? ios : isAndroid ? android : web; };
+  document.getElementById("open").addEventListener("click", launch);
+  if (isIOS || isAndroid) {
+    launch();
+    setTimeout(() => {
+      if (!document.hidden) document.getElementById("status").textContent = "If YouTube hasn't opened, tap the button below.";
+    }, 1200);
+  } else {
+    document.getElementById("status").textContent = "Opening YouTube in your browser…";
+    launch();
+  }
+} else {
+  document.getElementById("generator").classList.remove("hidden");
+  document.getElementById("form").addEventListener("submit", event => {
+    event.preventDefault();
+    const id = parseId(document.getElementById("url").value);
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+    if (!id) { error.textContent = "Paste a valid YouTube video or livestream URL."; result.classList.add("hidden"); return; }
+    error.textContent = "";
+    const link = location.origin + location.pathname + "?v=" + id;
+    document.getElementById("generated").href = link;
+    document.getElementById("generated").textContent = link;
+    result.classList.remove("hidden");
+  });
+  document.getElementById("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("generated").href);
+      document.getElementById("copy").textContent = "Copied!";
+    } catch {
+      document.getElementById("error").textContent = "Select and copy the link above.";
+    }
+  });
+}
+})();
+</script>
+</body>
+</html>
