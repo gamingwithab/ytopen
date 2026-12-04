@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c11">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Open YouTube videos and livestreams in the YouTube app, without ads or tracking.">
+<meta name="description" content="Open YouTube videos and livestreams in the native app with a lightweight, tracking-free link bridge.">
 <title>Open YouTube • GTAWITHAB</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
@@ -57,7 +57,7 @@ input{width:100%;padding:14px;background:#0a0b11;color:#fff;border:1px solid #3d
 <div id="result" class="result hidden"><a id="generated"></a><button id="copy" class="button" type="button">Copy link</button></div>
 <p id="error" class="small" role="status"></p>
 </section>
-<p class="small">No third-party redirects · No tracking · No ads</p>
+<p class="small">No third-party redirect services · No tracking by this page</p>
 </main>
 <script>
 (() => {
@@ -67,6 +67,7 @@ const valid = id => /^[A-Za-z0-9_-]{11}$/.test(id || "");
 function parseId(str) {
   try {
     const url = new URL(str.trim());
+    if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.port) return null;
     const host = url.hostname.toLowerCase();
     const parts = url.pathname.split("/").filter(Boolean);
     let id = null;
