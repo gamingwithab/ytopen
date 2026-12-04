@@ -1,10 +1,16 @@
-# YTOpen
+# NativeHop
 
-A dependency-free link bridge for opening YouTube videos, Shorts and live streams from social apps and mobile browsers.
+<img src="assets/icon.svg" width="64" height="64" alt="NativeHop icon">
+
+**From web to app. Without the friction.**
+
+Formerly YTOpen. The existing repository and share-link path are retained for compatibility.
+
+A dependency-free, self-hostable link bridge for opening YouTube videos, Shorts and live streams from social apps and mobile browsers.
 
 ## Why
 
-Social media in-app browsers do not always open the native YouTube app when a creator shares a normal video URL. YTOpen provides a small self-hosted intermediary that attempts the appropriate app link and always offers a regular YouTube link as a fallback. It is intended for independent creators, community managers and developers who do not need a paid redirect platform or analytics service.
+Social media in-app browsers do not always open the native YouTube app when a creator shares a normal video URL. NativeHop provides a small self-hosted intermediary that attempts the appropriate app link and always offers a regular YouTube link as a fallback. It is intended for independent creators, community managers and developers who do not need a paid redirect platform or analytics service.
 
 ## Current capabilities
 
@@ -14,7 +20,7 @@ Social media in-app browsers do not always open the native YouTube app when a cr
 - Validate the video identifier, scheme and supported hostname; construct destinations from fixed trusted hosts rather than arbitrary URLs.
 - Run entirely as a static HTML page with no runtime dependencies, server-side application or API key.
 
-YTOpen does not remove YouTube advertising, bypass subscriptions or override OS/browser restrictions. Native app opening is best-effort and depends on the device, installed apps and browser policy. The page contains no analytics or tracking code; your hosting provider, social platform and YouTube may independently process traffic data.
+NativeHop does not remove YouTube advertising, bypass subscriptions or override OS/browser restrictions. Native app opening is best-effort and depends on the device, installed apps and browser policy. The page contains no analytics or tracking code; your hosting provider, social platform and YouTube may independently process traffic data.
 
 ## Run locally
 
@@ -42,10 +48,14 @@ node --test
 
 The dependency-free tests exercise the actual inline application script in a simulated browser environment, including supported URL formats, rejected inputs, platform-specific destinations, and the copy/fallback flow. They do not prove that an installed native app will launch on a real device. See [the manual test matrix](ROADMAP.md#device-validation) before a production release.
 
+## Compatibility
+
+The existing `?v=VIDEO_ID` link format is unchanged. NativeHop currently supports YouTube only; additional platform adapters are planned, not implemented. Keep the existing public hosting path for previously shared links.
+
 ## Project status
 
 Early-stage public utility. There are no verified adoption or download figures yet. The current implementation is deliberately small; the next step is to validate actual device compatibility and separate reusable link logic from the page. See [ROADMAP.md](ROADMAP.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). YTOpen is independent and is not affiliated with YouTube, Google or Instagram. Third-party names identify supported platforms only.
+[MIT](LICENSE). NativeHop is independent and is not affiliated with YouTube, Google or Instagram. Third-party names identify supported platforms only.

@@ -3,62 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c11">
+<meta name="theme-color" content="#101311">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Open YouTube videos and livestreams in the native app with a lightweight, tracking-free link bridge.">
-<title>Open YouTube • GTAWITHAB</title>
+<meta name="description" content="NativeHop is a lightweight, self-hostable link bridge for opening YouTube in its native app. No tracking scripts or paid redirect service.">
+<meta property="og:title" content="NativeHop — From web to app">
+<meta property="og:description" content="Create a shareable YouTube app link in seconds. Open source, self-hostable, and privacy-conscious.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+<title>NativeHop — From web to app</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#101311;--panel:#181d19;--line:#303a31;--text:#f4f6f1;--muted:#abb5a9;--accent:#b8f46a;--ink:#182313}
 *{box-sizing:border-box}
-body{min-height:100svh;margin:0;padding:24px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#31121c 0%,#12131a 48%,#08090e 100%);color:#f6f6fa}
-main{width:min(100%,460px)}
-.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:25px;font-size:17px;letter-spacing:.1em;font-weight:850}
-.logo{width:45px;height:33px;border-radius:11px;background:#f42645;display:grid;place-items:center;box-shadow:0 8px 24px #f4264533}
-.play{display:inline-block;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid white;transform:translateX(2px)}
-.panel{padding:32px 24px;border:1px solid #34343e;background:#15161e;border-radius:22px;box-shadow:0 22px 70px #0007;text-align:center}
-.eyebrow{color:#ff7282;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
-h1{font-size:clamp(29px,7vw,40px);letter-spacing:-.04em;line-height:1.15;margin:0 0 14px}
-.desc{font-size:14px;color:#adb0bc;line-height:1.55;margin:0 0 25px}
-.button{width:100%;border:0;border-radius:12px;background:#ff2947;color:#fff;font:inherit;font-size:15px;font-weight:800;min-height:54px;padding:14px 18px;cursor:pointer}
-.button:hover{background:#eb1235}
-.button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ff91a1;outline-offset:3px}
-.fallback{color:#bdc0cb;display:inline-block;margin-top:19px;font-size:13px;text-underline-offset:4px}
-.status{color:#c9cad3;font-size:13px;margin:0 0 17px}
-.small{font-size:12px;color:#8c8e9a;text-align:center;line-height:1.6;margin:18px 0 0}
-.hidden{display:none}
-form{text-align:left;display:grid;gap:13px}
-label{font-size:13px;color:#bec0ca;font-weight:650}
-input{width:100%;padding:14px;background:#0a0b11;color:#fff;border:1px solid #3d3f49;border-radius:11px;font-size:13px}
-.result{margin-top:22px;padding:15px;background:#0b0c12;border:1px solid #34343f;border-radius:12px;overflow-wrap:anywhere}
-.result a{color:#ffa5b1;font-size:12px}
-.result button{margin-top:13px;min-height:43px}
+body{min-height:100vh;min-height:100svh;margin:0;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.header,.footer{width:min(1040px,100%);margin-inline:auto;padding:24px clamp(20px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.header{border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:20px;font-weight:750;letter-spacing:-.055em}
+.brand svg{flex:none}
+.repo{font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.repo:hover,.footer a:hover{color:var(--text)}
+main{flex:1;display:grid;align-content:center;width:min(100%,520px);margin:auto;padding:52px 20px}
+.intro{margin-bottom:24px}
+.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--accent);margin:0 0 12px}
+h1{font-size:clamp(36px,7vw,52px);line-height:1.07;letter-spacing:-.055em;margin:0 0 14px;font-weight:730}
+.desc{font-size:15px;color:var(--muted);line-height:1.65;margin:0}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:clamp(20px,5vw,30px)}
+form{display:grid;gap:12px}
+label{font-size:13px;font-weight:650}
+input{width:100%;min-height:52px;border-radius:9px;border:1px solid #465146;background:var(--bg);color:var(--text);padding:13px 14px;font:inherit;font-size:15px}
+input::placeholder{color:#899489}
+.button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:9px;background:var(--accent);color:var(--ink);font:inherit;font-size:14px;font-weight:750;cursor:pointer;padding:13px 16px}
+.button:hover{background:#cbff94}
+.button:active{transform:translateY(1px)}
+.secondary{background:transparent;border:1px solid #52634e;color:var(--text)}
+.secondary:hover{background:#253025}
+.result{border-top:1px solid var(--line);margin-top:22px;padding-top:20px;overflow-wrap:anywhere}
+.result a{display:block;font-size:13px;color:var(--accent);line-height:1.5;margin-bottom:12px}
+.small{font-size:12px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+#error:not(:empty){color:#ffb4a5}
+.status{font-size:14px;color:var(--muted);line-height:1.5;margin:20px 0}
+.fallback{display:block;text-align:center;color:var(--muted);font-size:13px;text-underline-offset:4px;margin-top:18px;padding:6px}
+.fallback:hover{color:var(--text)}
+.opener-panel{text-align:left}
+.footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);flex-wrap:wrap}
+.footer a{text-decoration:none}
+.hidden{display:none!important}
+@media(max-width:420px){.header,.footer{padding:18px 20px}main{padding-block:36px}.footer{gap:10px}.brand{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.button:active{transform:none}}
 </style>
 </head>
 <body>
+<header class="header">
+<a class="brand" href="./" aria-label="NativeHop home"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M17 7H9a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h13a3 3 0 0 0 3-3v-8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m14 18 12-12m-8 0h8v8" stroke="#B8F46A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>nativehop</span></a>
+<a class="repo" href="https://github.com/gamingwithab/ytopen" rel="noopener noreferrer">Source on GitHub &#8599;</a>
+</header>
 <main>
-<div class="brand"><span class="logo"><span class="play"></span></span>GTAWITHAB</div>
-<section class="panel hidden" id="opener">
-<p class="eyebrow">You're one tap away</p>
-<h1>Watch on YouTube</h1>
-<p class="desc">Trying to open this video in the YouTube app.</p>
-<p class="status" id="status" role="status">Launching YouTube…</p>
-<button id="open" type="button" class="button">▶ Open in YouTube App</button>
+<section class="hidden" id="opener" aria-labelledby="open-title">
+<div class="intro">
+<p class="eyebrow">Native app link</p>
+<h1 id="open-title">Watch on YouTube.</h1>
+<p class="desc">Open the video in the YouTube app, or continue in your browser.</p>
+</div>
+<div class="panel opener-panel">
+<p class="status" id="status" role="status">Trying to open YouTube…</p>
+<button id="open" type="button" class="button">Open in YouTube app &#8599;</button>
 <a id="fallback" class="fallback" rel="noopener noreferrer">Continue in browser instead</a>
+</div>
 </section>
-<section class="panel hidden" id="generator">
-<p class="eyebrow">Creator link generator</p>
-<h1>YouTube App Opener</h1>
-<p class="desc">Paste a video, Shorts or livestream URL to generate a shareable Instagram link.</p>
+<section class="hidden" id="generator" aria-labelledby="generator-title">
+<div class="intro">
+<p class="eyebrow">Open-source link bridge</p>
+<h1 id="generator-title">From web to app.<br>Without the friction.</h1>
+<p class="desc">Create a shareable link that attempts to open YouTube directly in its native app, with a regular web link as fallback.</p>
+</div>
+<div class="panel">
 <form id="form">
-<label for="url">YouTube video link</label>
-<input id="url" type="url" required placeholder="https://youtube.com/live/...">
-<button class="button" type="submit">Generate app opener</button>
+<label for="url">YouTube video, Short or livestream URL</label>
+<input id="url" type="url" required autocomplete="off" spellcheck="false" placeholder="https://youtu.be/…" aria-describedby="input-hint error">
+<p class="small" id="input-hint">Supports standard YouTube and youtu.be video links.</p>
+<button class="button" type="submit">Generate link &#8599;</button>
 </form>
-<div id="result" class="result hidden"><a id="generated"></a><button id="copy" class="button" type="button">Copy link</button></div>
+<div id="result" class="result hidden"><p class="eyebrow">Your shareable link</p><a id="generated"></a><button id="copy" class="button secondary" type="button">Copy link</button></div>
 <p id="error" class="small" role="status"></p>
+</div>
+<p class="small">No account, backend or tracking scripts. App opening depends on your device and browser.</p>
 </section>
-<p class="small">No third-party redirect services · No tracking by this page</p>
+<noscript><p>NativeHop requires JavaScript to generate and open app links. Enable JavaScript, then reload this page.</p></noscript>
 </main>
+<footer class="footer"><span>NativeHop &middot; MIT licensed</span><a href="https://github.com/gamingwithab/ytopen/blob/main/README.md" rel="noopener noreferrer">Documentation &#8599;</a></footer>
 <script>
 (() => {
 "use strict";

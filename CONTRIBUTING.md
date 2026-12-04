@@ -1,6 +1,6 @@
 # Contributing
 
-YTOpen is a small, dependency-free project. Useful contributions include reproducible browser compatibility reports, fixes to link parsing, accessibility improvements, tests and clear deployment documentation.
+NativeHop is a small, dependency-free project. Useful contributions include reproducible browser compatibility reports, fixes to link parsing, accessibility improvements, tests and clear deployment documentation.
 
 1. Open an issue describing the problem, steps to reproduce and expected behavior. For device reports include OS/browser versions and app-installed state, not personal identifiers.
 2. Fork the repository and create a focused branch.
